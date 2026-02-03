@@ -1,0 +1,22 @@
+Analyze this Transaction
+
+{
+  "step": 1,
+  "type": "PAYMENT",
+  "amount": 9839.64,
+  "nameOrig": "C1231006815",
+  "oldbalanceOrg": 170136.0,
+  "newbalanceOrig": 160296.36,
+  "nameDest": "M1979787155",
+  "oldbalanceDest": 0.0,
+  "newbalanceDest": 0.0
+}
+
+Ruberics for risk_score
+LOW : 0-0.39
+MEDIUM : 0.40-0.69
+HIGH : 0.70-1
+
+Action Taken 
+If LOW -> APPROVE
+IF MEDIUM/HIGH -> MANUAL_REVIEW

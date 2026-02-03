@@ -1,0 +1,54 @@
+rules:
+  - id: RULE_BLOCK_CASH_OUT_HIGH_AMOUNT
+    severity: BLOCK
+    description: >
+      Block CASH_OUT transactions at or above the hard threshold. CASH_OUT is high-risk,
+      often associated with stolen-card monetization and rapid fund extraction.
+    required_features: []
+    condition_human: "type == CASH_OUT AND amount >= block_cash_out_amount"
+    reason_template: "CASH_OUT amount exceeds hard maximum threshold"
+
+  - id: RULE_REVIEW_CASH_IN_HIGH_AMOUNT
+    severity: MANUAL_REVIEW
+    description: >
+      Flag CASH_IN transactions at or above the review threshold. Large cash deposits
+      can indicate structuring, mule accounts, or unusual funding behavior.
+    required_features: []
+    condition_human: "type == CASH_IN AND amount >= review_cash_in_amount"
+    reason_template: "CASH_IN amount is substantially high and requires verification"
+
+  - id: RULE_REVIEW_DEBIT_HIGH_AMOUNT
+    severity: MANUAL_REVIEW
+    description: >
+      Require manual review for high-value DEBIT transactions. Stolen card / account takeover
+      patterns often appear as unusually large debits.
+    required_features: []
+    condition_human: "type == DEBIT AND amount >= review_debit_amount"
+    reason_template: "High-value DEBIT requires manual verification"
+
+  - id: RULE_REVIEW_CASH_OUT_ELEVATED_AMOUNT
+    severity: MANUAL_REVIEW
+    description: >
+      Require manual review for elevated CASH_OUT amounts below the hard block threshold.
+      Cash-outs are higher risk than most payment types.
+    required_features: []
+    condition_human: "type == CASH_OUT AND amount >= review_cash_out_amount"
+    reason_template: "Elevated CASH_OUT amount requires manual verification"
+
+  - id: RULE_REVIEW_HIGH_AMOUNT_TRANSFER
+    severity: MANUAL_REVIEW
+    description: >
+      Require manual review for unusually large TRANSFER transactions. Transfers may be legitimate,
+      but high values require verification due to irreversibility and fraud impact.
+    required_features: []
+    condition_human: "type == TRANSFER AND amount > review_transfer_amount"
+    reason_template: "High-value TRANSFER exceeds manual review threshold"
+
+  - id: RULE_REVIEW_HIGH_AMOUNT_PAYMENT
+    severity: MANUAL_REVIEW
+    description: >
+      Require manual review for unusually large PAYMENT transactions. While payments are common,
+      large payments can indicate compromise, shady merchants, or unusual purchasing behavior.
+    required_features: []
+    condition_human: "type == PAYMENT AND amount > review_payment_amount"
+    reason_template: "High-value PAYMENT exceeds manual review threshold"

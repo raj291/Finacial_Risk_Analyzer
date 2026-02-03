@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "TransactionInputV1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "step",
+      "type",
+      "amount",
+      "nameOrig",
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "nameDest",
+      "oldbalanceDest",
+      "newbalanceDest"
+    ],
+    "properties": {
+      "step": { "type": "integer", "minimum": 1 },
+      "type": {
+        "type": "string",
+        "enum": ["PAYMENT", "TRANSFER", "CASH_OUT", "CASH_IN", "DEBIT"]
+      },
+      "amount": { "type": "number", "exclusiveMinimum": 0 },
+      "nameOrig": { "type": "string", "minLength": 1 },
+      "oldbalanceOrg": { "type": "number", "minimum": 0 },
+      "newbalanceOrig": { "type": "number", "minimum": 0 },
+      "nameDest": { "type": "string", "minLength": 1 },
+      "oldbalanceDest": { "type": "number", "minimum": 0 },
+      "newbalanceDest": { "type": "number", "minimum": 0 }
+    }
+  }
+  

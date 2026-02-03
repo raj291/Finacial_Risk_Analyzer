@@ -1,0 +1,76 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "AuditRecordV1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "request_id",
+      "timestamp_utc",
+      "input_summary",
+      "model_info",
+      "prompt_version",
+      "retrieval_context",
+      "llm_raw_output",
+      "rules_triggered",
+      "final_output",
+      "metrics"
+    ],
+    "properties": {
+      "request_id": { "type": "string", "minLength": 8 },
+      "timestamp_utc": { "type": "string", "format": "date-time" },
+  
+      "input_summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["transaction_hash", "step", "type", "amount"],
+        "properties": {
+          "transaction_hash": { "type": "string", "minLength": 16 },
+          "step": { "type": "integer" },
+          "type": { "type": "string" },
+          "amount": { "type": "number" },
+          "nameOrig_hash": { "type": "string" },
+          "nameDest_hash": { "type": "string" }
+        }
+      },
+  
+      "model_info": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "model"],
+        "properties": {
+          "provider": { "type": "string" },
+          "model": { "type": "string" }
+        }
+      },
+  
+      "prompt_version": { "type": "string" },
+  
+      "retrieval_context": {
+        "type": "array",
+        "description": "Empty until RAG is enabled. Later: each entry is a retrieved policy chunk with metadata and score.",
+        "items": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+  
+      "llm_raw_output": { "$ref": "risk_decision_output.v1.json" },
+      "rules_triggered": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "final_output": { "$ref": "risk_decision_output.v1.json" },
+  
+      "metrics": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["latency_ms"],
+        "properties": {
+          "latency_ms": { "type": "integer", "minimum": 0 },
+          "token_estimate_total": { "type": "integer", "minimum": 0 },
+          "cost_estimate_usd": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+  

@@ -1,0 +1,18 @@
+Analyze this transaction (input JSON below).
+
+Risk score rubric:
+
+LOW: 0.00–0.39
+
+MEDIUM: 0.40–0.69
+
+HIGH: 0.70–1.00
+
+Action mapping (Phase A):
+
+LOW -> APPROVE
+
+MEDIUM/HIGH -> MANUAL_REVIEW
+
+Transaction JSON:
+{TRANSACTION_JSON}

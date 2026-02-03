@@ -1,0 +1,32 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "RiskDecisionOutputV1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "risk_level",
+      "risk_score",
+      "reasons",
+      "policy_references",
+      "recommended_action"
+    ],
+    "properties": {
+      "risk_level": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+      "risk_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+      "reasons": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "policy_references": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "recommended_action": {
+        "type": "string",
+        "enum": ["APPROVE", "MANUAL_REVIEW", "BLOCK"]
+      }
+    }
+  }
+  

@@ -1,0 +1,37 @@
+score_bands:
+  LOW: { min: 0.00, max: 0.39 }
+  MEDIUM: { min: 0.40, max: 0.69 }
+  HIGH: { min: 0.70, max: 1.00 }
+
+# Transaction-type-specific constraints
+amount_thresholds:
+  # HARD BLOCKS (deterministic)
+  block_debit_amount: 250000
+  block_cash_out_amount: 10000
+
+  # MANUAL REVIEW thresholds
+  review_cash_in_amount: 10000
+  review_payment_amount: 250000
+  review_transfer_amount: 250000
+  review_debit_amount: 50000
+  review_cash_out_amount: 5000
+
+# Optional "risk floors" (forces minimum risk_score on certain types)
+risk_floors:
+  CASH_OUT: 0.60
+  DEBIT: 0.45
+  PAYMENT: 0.20
+  TRANSFER: 0.25
+  CASH_IN: 0.30
+
+balance_checks:
+  mismatch_epsilon: 0.000001
+
+daily_limits:
+  # still valuable to keep when you add history:
+  block_cash_in_total_24h_by_origin: 10000
+
+velocity_limits:
+  review_txn_count_1h_by_origin: 8
+  review_total_amount_1h_by_origin: 75000
+  review_total_amount_24h_by_origin: 150000
